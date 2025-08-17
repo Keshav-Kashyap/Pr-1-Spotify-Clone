@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="/css/login.css" />
+
+</head>
+<body class="signup-page">
+  <div class="container-login flex just-center align-center">
+    <%- include('partials/authContainer', {
+      heading: 'Sign up to Spotify',
+      buttonText: 'Sign Up',
+      showConfirm: true,
+      isLogin: false,
+      questionText: 'Already have an account?',
+      switchLink: '/login',
+      switchLinkText: 'Log in to Spotify'
+    }) %>
+  </div>
+
+  <%- include('partials/footer') %>
+  <script src="/js/login.js"></script>
+</body>
+</html>

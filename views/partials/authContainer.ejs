@@ -1,0 +1,81 @@
+<div class="main-login <%= isLogin ? 'login-page' : 'signup-page' %>">
+  <!-- Logo + Heading -->
+  <div class="head-login flex just-center align-center flex-col">
+    <img src="/images/logo.svg" alt="Logo" />
+    <h1><%= heading %></h1>
+  </div>
+
+  <div class="email-login">
+    <div class="email-box">
+      
+      <% if (isLogin) { %>
+        <!-- LOGIN PAGE -->
+
+        <!-- Social Login -->
+        <div class="others-login flex just-center align-center flex-col">
+          <!-- Filled via JS -->
+        </div>
+
+        <div class="line-login"></div>
+
+        <!-- Email -->
+        <div class="label flex">
+          <label for="email-input">Email or username</label>
+        </div>
+        <input type="text" class="auth-input" id="email-input" placeholder="Email or username" />
+
+        <!-- Password -->
+        <div class="label flex">
+          <label for="password-input">Password</label>
+        </div>
+        <input type="password" class="auth-input" id="password-input" placeholder="Password" />
+
+        <!-- Forgot Password -->
+        <div class="Signup forgot flex align-center just-center">
+          <a href="#">Forgot your password?</a>
+        </div>
+
+      <% } else { %>
+        <!-- SIGNUP PAGE -->
+
+        <!-- Email -->
+        <div class="label flex">
+          <label for="email-input">Email address</label>
+        </div>
+        <input type="text" class="auth-input" id="email-input" placeholder="name@domain.com" />
+
+        <!-- Password -->
+        <div class="label flex">
+          <label for="password-input">Password</label>
+        </div>
+        <input type="password" class="auth-input" id="password-input" placeholder="Password" />
+
+        <!-- Confirm Password -->
+        <% if (showConfirm) { %>
+          <div class="label flex">
+            <label for="confirm-input">Confirm Password</label>
+          </div>
+          <input type="password" class="auth-input" id="confirm-input" placeholder="Confirm Password" />
+        <% } %>
+      <% } %>
+
+      <!-- Submit Button (common for both) -->
+      <div class="continue others-btn flex align-center">
+        <%= buttonText %>
+      </div>
+
+      <!-- Social Login (common position) -->
+      <div class="others-login flex just-center align-center flex-col">
+        <!-- Filled via JS -->
+      </div>
+
+      <div class="line-login"></div>
+
+      <!-- Switch Login/Signup -->
+      <div class="Signup flex align-center">
+        <span><%= questionText %></span>
+        <a href="<%= switchLink %>"><%= switchLinkText %></a>
+      </div>
+    </div>
+  </div>
+</div>
